@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GridLink.io - Surplus Food B2B Platform</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Inline styles specifically targeting the home page glow-up to avoid breaking your styles.css */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #0b0f19; /* Deep executive dark mode */
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* Premium Header and Founder Tag */
+    .header-section {
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      letter-spacing: -1px;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+
+    .founder-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #60a5fa;
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Beautiful Grid Glassmorphism Cards */
+    .role-selection {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .role-card {
+      width: 340px;
+      padding: 40px 30px;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .donor-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.05));
+    }
+    .donor-card:hover {
+      transform: translateY(-8px);
+      border-color: #10b981;
+      box-shadow: 0 30px 50px rgba(16, 185, 129, 0.15);
+    }
+
+    .receiver-card {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(29, 78, 216, 0.05));
+    }
+    .receiver-card:hover {
+      transform: translateY(-8px);
+      border-color: #3b82f6;
+      box-shadow: 0 30px 50px rgba(59, 130, 246, 0.15);
+    }
+
+    .role-card h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .donor-card h2 { color: #34d399; }
+    .receiver-card h2 { color: #60a5fa; }
+
+    .role-card p {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .role-card strong {
+      display: inline-block;
+      padding: 8px 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: #f8fafc;
+      transition: 0.3s;
+    }
+    .donor-card:hover strong { background: #10b981; color: #0b0f19; }
+    .receiver-card:hover strong { background: #3b82f6; color: #f8fafc; }
+
+    /* Footer styling */
+    .footer {
+      text-align: center;
+      margin-top: 80px;
+      font-size: 0.9rem;
+      color: #475569;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 20px;
+    }
+    .footer span {
+      color: #60a5fa;
+      font-weight: 600;
+    }
+
+    /* Back-to-UI Adjustments for dark theme consistency */
+    .form-container h2, .map-container h2 {
+      color: #f8fafc;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <header class="header-section">
+      <h1>GridLink.io</h1>
+      <p class="subtitle">B2B Sustainable Surplus Routing & Logistics Network</p>
+      <div class="founder-badge">
+        <span>🛡️ Developed by Team Trinetra</span>
+      </div>
+    </header>
+
+    <div id="roleScreen" class="role-selection">
+      <div class="role-card donor-card" onclick="selectRole('donor')">
+        <h2>I'm a Donor</h2>
+        <p>Commercial Entities: Hotels, Banquet Halls, Marriage Halls & Large Restorants.</p>
+        <strong>List Commercial Surplus →</strong>
+      </div>
+      
+      <div class="role-card receiver-card" onclick="selectRole('receiver')">
+        <h2>I'm a Receiver</h2>
+        <p>Logistics Endpoints: Registered NGOs, Shelters, Charities & Bio-Gas Processing Plants.</p>
+        <strong>Explore Active Streams →</strong>
+      </div>
+    </div>
+
+    <div id="donorScreen" class="form-container">
+      <h2>Donate Surplus Food</h2>
+      <input type="text" id="companyName" placeholder="Company / Hotel / Hall Name">
+      <select id="foodType">
+        <option value="">Select Food Type</option>
+        <option value="fresh">Fresh Food (Route to NGOs)</option>
+        <option value="waste">Organic Waste / Leftover (Route to Bio-Gas)</option>
+      </select>
+      <input type="number" id="amount" placeholder="Amount (in kg)">
+      <input type="text" id="location" placeholder="Location (e.g. Andheri West, Mumbai)">
+      <textarea id="details" placeholder="Additional details (expiry, food type, etc.)" rows="3"></textarea>
+      <button onclick="submitDonation()">Submit Donation</button>
+      <button onclick="backToRole()" class="back-btn">Back</button>
+    </div>
+
+    <div id="receiverScreen" class="map-container">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+        <h2>Available Surplus Food Near You</h2>
+        <button onclick="backToRole()" class="back-btn">← Back</button>
+      </div>
+      
+      <div id="map"></div>
+      
+      <div class="legend" style="color: #1e2937;">
+        <h3>Legend</h3>
+        <div><span class="green-dot"></span> Fresh Food (Ready to Use)</div>
+        <div><span class="red-dot"></span> Organic Waste (Bio-Gas Feed)</div>
+      </div>
+
+      <div id="listings"></div>
+    </div>
+
+    <footer class="footer">
+      GridLink.io Environment Protection Hub • Engineered by <span>Team Trinetra</span>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

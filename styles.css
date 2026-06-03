@@ -1,0 +1,113 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f8fafc;
+  color: #1e2937;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #1e40af;
+  font-size: 2.8rem;
+  margin-bottom: 8px;
+}
+
+.role-selection {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 60px 0;
+}
+
+.role-card {
+  width: 280px;
+  padding: 40px 20px;
+  text-align: center;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: 0.3s;
+  color: white;
+}
+
+.role-card:hover {
+  transform: translateY(-10px);
+}
+
+.donor-card { background: linear-gradient(135deg, #10b981, #34d399); }
+.receiver-card { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+
+.form-container, .map-container {
+  display: none;
+}
+
+.active {
+  display: block;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button {
+  padding: 12px 24px;
+  background: #1e40af;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.back-btn {
+  background: #64748b;
+  margin-left: 10px;
+}
+
+#map {
+  height: 520px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.legend {
+  background: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  margin: 15px 0;
+  font-size: 14px;
+}
+
+.legend h3 {
+  margin-bottom: 10px;
+  color: #1e40af;
+}
+
+.green-dot, .red-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.green-dot { background: #22c55e; }
+.red-dot { background: #ef4444; }
